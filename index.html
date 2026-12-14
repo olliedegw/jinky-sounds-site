@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jinky Sounds</title>
+<meta name="description" content="Get Jinky, wherever you may be. Tickets, events and everything else from Jinky Sounds.">
+<meta name="theme-color" content="#0d0a1c">
+<meta property="og:title" content="Jinky Sounds">
+<meta property="og:description" content="Get Jinky, wherever you may be.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jinkysounds.com/">
+<link rel="canonical" href="https://jinkysounds.com/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%230d0a1c'/%3E%3Ccircle cx='32' cy='32' r='23' fill='none' stroke='%23fff' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='7' fill='%23ff7a59'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600&display=swap">
+<style>
+  /* Layout: one screen, the logo floating over a slow drift of colour, one big link underneath. */
+  :root {
+    --ink: #0d0a1c;          /* deep violet-black ground */
+    --paper: #f6f2ff;        /* the logo's white, slightly cool */
+    --muted: #a79fc4;
+    --peach: #ff7a59;
+    --pink: #ff4fa3;
+    --violet: #6a4bff;
+    --cyan: #33d6e6;
+    --font: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    background: var(--ink);
+    color: var(--paper);
+    font-family: var(--font);
+    -webkit-font-smoothing: antialiased;
+    overflow: hidden;
+  }
+
+  /* drifting colour */
+  .glow { position: fixed; inset: 0; overflow: hidden; z-index: 0; }
+  .glow i {
+    position: absolute;
+    width: 70vmax; height: 70vmax;
+    border-radius: 50%;
+    filter: blur(90px);
+    opacity: .55;
+    will-change: transform;
+  }
+  .glow i:nth-child(1) { background: var(--violet); top: -30vmax; left: -22vmax; animation: drift1 26s ease-in-out infinite alternate; }
+  .glow i:nth-child(2) { background: var(--pink);   bottom: -38vmax; right: -24vmax; animation: drift2 32s ease-in-out infinite alternate; }
+  .glow i:nth-child(3) { background: var(--peach);  width: 42vmax; height: 42vmax; bottom: -20vmax; left: 8vmax; opacity: .4; animation: drift3 38s ease-in-out infinite alternate; }
+  .glow i:nth-child(4) { background: var(--cyan);   width: 34vmax; height: 34vmax; top: -14vmax; right: 2vmax; opacity: .28; animation: drift1 44s ease-in-out infinite alternate-reverse; }
+  @keyframes drift1 { to { transform: translate(14vmax, 10vmax) scale(1.15); } }
+  @keyframes drift2 { to { transform: translate(-12vmax, -9vmax) scale(1.1); } }
+  @keyframes drift3 { to { transform: translate(16vmax, -8vmax) scale(.9); } }
+
+  /* film grain */
+  .grain {
+    position: fixed; inset: 0; z-index: 1; pointer-events: none; opacity: .16; mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  main {
+    position: relative; z-index: 2;
+    min-height: 100%;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: clamp(1.5rem, 4vh, 2.5rem);
+    padding-block: max(2rem, env(safe-area-inset-top)) max(4.5rem, env(safe-area-inset-bottom));
+    padding-left: max(20px, env(safe-area-inset-left));
+    padding-right: max(20px, env(safe-area-inset-right));
+    text-align: center;
+  }
+
+  .logo {
+    width: min(64vw, 46vh, 340px);
+    height: auto;
+    filter: drop-shadow(0 18px 40px rgba(13, 10, 28, .45));
+    animation: rise .9s cubic-bezier(.2, .8, .2, 1) both, bob 7s ease-in-out 1s infinite alternate;
+  }
+  @keyframes rise { from { opacity: 0; transform: translateY(14px) scale(.96); } }
+  @keyframes bob  { to { transform: translateY(-8px) rotate(1.5deg); } }
+
+  h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+  .tag {
+    margin: 0;
+    font-size: clamp(1.05rem, 2.6vw, 1.3rem);
+    letter-spacing: .01em;
+    color: var(--paper);
+    opacity: .9;
+    text-wrap: balance;
+    animation: rise .9s .15s cubic-bezier(.2, .8, .2, 1) both;
+  }
+
+  .links { display: flex; flex-direction: column; align-items: center; gap: 1.1rem; animation: rise .9s .3s cubic-bezier(.2, .8, .2, 1) both; }
+
+  .cta {
+    display: inline-flex; align-items: center; gap: .7em;
+    padding: 1.05em 1.9em;
+    border-radius: 999px;
+    background: var(--paper);
+    color: var(--ink);
+    font: 600 clamp(1.05rem, 2.8vw, 1.2rem)/1 var(--font);
+    text-decoration: none;
+    box-shadow: 0 10px 40px rgba(255, 79, 163, .35), 0 2px 0 rgba(255, 255, 255, .6) inset;
+    transition: transform .25s cubic-bezier(.2, .8, .2, 1), box-shadow .25s;
+  }
+  .cta svg { width: 1.05em; height: 1.05em; transition: transform .25s cubic-bezier(.2, .8, .2, 1); }
+  .cta:hover { transform: translateY(-3px); box-shadow: 0 16px 54px rgba(255, 122, 89, .55), 0 2px 0 rgba(255, 255, 255, .6) inset; }
+  .cta:hover svg { transform: translate(3px, -3px); }
+  .cta:active { transform: translateY(0) scale(.98); }
+
+  .ig {
+    color: var(--paper); opacity: .75;
+    font-size: .95rem; text-decoration: none;
+    border-bottom: 1px solid rgba(246, 242, 255, .3);
+    padding-bottom: 2px;
+    transition: opacity .2s, border-color .2s;
+  }
+  .ig:hover { opacity: 1; border-color: var(--paper); }
+
+  a:focus-visible { outline: 2px solid var(--cyan); outline-offset: 4px; }
+
+  footer {
+    position: fixed; z-index: 2; left: 0; right: 0;
+    bottom: max(1.1rem, env(safe-area-inset-bottom));
+    text-align: center;
+    font-size: .72rem; letter-spacing: .18em; text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .glow i, .logo, .tag, .links { animation: none; }
+    .cta, .cta svg { transition: none; }
+  }
+</style>
+</head>
+<body>
+  <div class="glow" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <main>
+    <h1>Jinky Sounds</h1>
+    <img class="logo" src="logo.png" alt="Jinky Sounds logo" width="900" height="900">
+    <p class="tag">Get Jinky, wherever you may be.</p>
+    <div class="links">
+      <a class="cta" href="https://linktr.ee/jinkybio" target="_blank" rel="noopener">
+        Tickets, events &amp; all our links
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+      </a>
+      <a class="ig" href="https://www.instagram.com/jinkysounds/" target="_blank" rel="noopener">@jinkysounds on Instagram</a>
+    </div>
+  </main>
+
+  <footer>Jinky Sounds</footer>
+</body>
+</html>
